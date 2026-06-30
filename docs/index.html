@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বাংলা-ল্যাং 🇧🇩 by Samiul</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- THEME TOGGLE BAR -->
+<div class="theme-bar">
+  <span class="th-label">থিম:</span>
+  <button class="th-btn active" id="btn-dark" onclick="setTheme('dark')">🌙 Dark</button>
+  <button class="th-btn" id="btn-black" onclick="setTheme('black')">⬛ Black</button>
+  <button class="th-btn" id="btn-color" onclick="setTheme('color')">🌈 Color</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✨ মজার বাংলা ভাষা — by Samiul Alam</div>
+  <div class="hero-flag">🇧🇩</div>
+  <h1 class="hero-title">বাংলা-ল্যাং</h1>
+  <p class="hero-sub">বাংলা ভাষায় লেখা একটি মজাদার toy programming language</p>
+  <p class="hero-funny">😂 এখন keyword গুলো আরও মজার ও সহজ!</p>
+  <div class="npm-box" onclick="copyNpm()">
+    <span>npm i -g bangla-lang-by-samiul</span>
+    <span style="font-size:13px;color:var(--text-dim)">📋</span>
+  </div>
+  <div class="hero-btns">
+    <a href="#playground" class="btn-primary">▶ Playground খোলো</a>
+    <a href="https://github.com/mohammad-samiul-alam" target="_blank" class="btn-secondary">GitHub দেখো</a>
+  </div>
+</section>
+
+<!-- KEYWORD SHOWCASE -->
+<section class="kw-showcase">
+  <div class="section-title">😂 মজার Keywords</div>
+  <div class="section-sub">সহজ বাংলায় — ভাই-ব্রাদার স্টাইলে!</div>
+  <div class="kw-grid" id="kwShowcase"></div>
+</section>
+
+<!-- PLAYGROUND -->
+<section id="playground">
+  <div class="pg-header">
+    <span class="pg-title">🖥️ Playground — কোড লেখো ভাই!</span>
+    <div class="toolbar">
+      <button class="run-btn" onclick="runCode()">▶ চালাও ভাই</button>
+      <button class="clear-btn" onclick="clearOut()">মুছো</button>
+      <div class="ex-btns">
+        <button class="ex-btn" onclick="load('hello')">Hello 👋</button>
+        <button class="ex-btn" onclick="load('loop')">Loop 🔄</button>
+        <button class="ex-btn" onclick="load('fn')">Function 🛠️</button>
+        <button class="ex-btn" onclick="load('arr')">Array 📋</button>
+        <button class="ex-btn" onclick="load('cond')">যদি-নাইলে 🤔</button>
+        <button class="ex-btn" onclick="load('input')">Input 📝</button>
+        <button class="ex-btn" onclick="load('builtin')">Built-in 🔧</button>
+      </div>
+    </div>
+  </div>
+  <div class="editor-area">
+    <div class="editor-pane">
+      <div class="pane-label">
+        <span class="dot" style="background:var(--accent)"></span>
+        program.bangla
+        <span style="margin-left:auto;font-size:10px;color:var(--accent2)">Ctrl+Enter = চালাও</span>
+      </div>
+      <textarea id="editor" spellcheck="false"></textarea>
+    </div>
+    <div class="output-pane">
+      <div class="pane-label">
+        <span class="dot" style="background:var(--cyan)"></span>
+        আউটপুট
+      </div>
+      <div id="output"><span class="out-empty">// এখানে output দেখাবে 😄</span></div>
+    </div>
+    <div class="kw-panel">
+      <div class="kw-title">📖 Keywords — ক্লিক করো</div>
+      <div class="kw-list" id="kwList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-flag">🇧🇩</div>
+  <div class="ft-title">বাংলা-ল্যাং</div>
+  <p class="ft-dev">তৈরি করেছেন <a href="https://github.com/mohammad-samiul-alam" target="_blank">Samiul Alam</a> 💜</p>
+  <div class="ft-links">
+    <a href="https://github.com/mohammad-samiul-alam" target="_blank">⭐ GitHub</a>
+    <a href="https://www.npmjs.com/package/bangla-lang-by-samiul" target="_blank">📦 npm</a>
+    <a href="https://github.com/mohammad-samiul-alam/bangla-lang/blob/main/README.md" target="_blank">📖 Docs</a>
+  </div>
+  <p class="ft-funny">মজা করে কোড লেখো, হাসতে হাসতে শেখো 😂</p>
+</footer>
+
+<div class="toast" id="toast">✓ কপি হয়েছে!</div>
+
+<script src="main.js"></script>
+</body>
+</html>

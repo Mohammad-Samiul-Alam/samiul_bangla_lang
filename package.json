@@ -1,0 +1,15 @@
+{
+  "name": "bangla-lang-by-samiul",
+  "version": "1.0.0",
+  "description": "মজার বাংলা programming language by Samiul Alam",
+  "main": "src/index.js",
+  "bin": {
+    "bangla": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "keywords": ["bangla", "programming", "language", "toy", "fun"],
+  "author": "Samiul Alam (https://github.com/mohammad-samiul-alam)",
+  "license": "MIT"
+}

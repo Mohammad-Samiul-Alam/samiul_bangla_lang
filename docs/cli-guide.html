@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বাংলা-ল্যাং CLI গাইড 🇧🇩</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface2: #1a1a1a;
+      --border: #2a2a2a;
+      --accent: #e11d48;
+      --accent2: #f59e0b;
+      --cyan: #06b6d4;
+      --green: #22c55e;
+      --text: #f5f5f5;
+      --text-dim: #777;
+      --red: #f43f5e;
+      --glow: rgba(225,29,72,.25);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,10,.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      padding: 0 32px;
+      display: flex; align-items: center; gap: 0; height: 54px;
+    }
+    .nav-brand {
+      font-family: 'Tiro Bangla', serif;
+      font-size: 20px; color: var(--accent);
+      margin-right: auto; text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a {
+      color: var(--text-dim); text-decoration: none;
+      font-size: 13px; padding: 6px 14px; border-radius: 8px;
+      transition: all .2s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface2); }
+
+    /* ── LAYOUT ── */
+    .page { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    /* ── HERO ── */
+    .doc-hero {
+      text-align: center; padding: 56px 0 48px;
+      border-bottom: 1px solid var(--border); margin-bottom: 56px;
+    }
+    .doc-hero h1 {
+      font-family: 'Tiro Bangla', serif;
+      font-size: clamp(36px, 6vw, 60px);
+      color: var(--accent); margin-bottom: 12px;
+    }
+    .doc-hero p { color: var(--text-dim); font-size: 16px; }
+    .badge {
+      display: inline-block; background: var(--surface2);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 4px 14px; font-size: 12px; color: var(--cyan);
+      margin-bottom: 20px; font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── SECTION ── */
+    .section { margin-bottom: 52px; }
+    .section-title {
+      font-family: 'Tiro Bangla', serif;
+      font-size: 26px; color: var(--accent);
+      margin-bottom: 6px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-sub { color: var(--text-dim); font-size: 13px; margin-bottom: 20px; }
+
+    /* ── CODE BLOCKS ── */
+    .code-block {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden; margin: 16px 0;
+    }
+    .code-header {
+      background: var(--surface2); border-bottom: 1px solid var(--border);
+      padding: 8px 16px; font-size: 11px; color: var(--text-dim);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-red { background: #f43f5e; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #22c55e; }
+    .code-block pre {
+      padding: 18px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px; line-height: 1.8;
+      overflow-x: auto; white-space: pre;
+    }
+    .cmd { color: var(--cyan); }
+    .comment { color: var(--text-dim); font-style: italic; }
+    .kw { color: var(--accent); font-weight: 700; }
+    .str { color: var(--green); }
+    .num { color: var(--accent2); }
+    .out { color: var(--green); }
+    .err { color: var(--red); }
+
+    /* ── STEP CARDS ── */
+    .steps { display: flex; flex-direction: column; gap: 16px; }
+    .step {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px 24px;
+      display: flex; gap: 18px; align-items: flex-start;
+    }
+    .step-num {
+      min-width: 36px; height: 36px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-weight: 700; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-body h3 { font-size: 15px; margin-bottom: 6px; }
+    .step-body p { color: var(--text-dim); font-size: 13px; margin-bottom: 8px; }
+
+    /* ── FILE CARDS ── */
+    .file-grid { display: flex; flex-direction: column; gap: 12px; }
+    .file-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px 22px;
+    }
+    .file-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px; color: var(--cyan); margin-bottom: 4px;
+    }
+    .file-desc { color: var(--text-dim); font-size: 13px; margin-bottom: 10px; }
+    .run-cmd {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 12px;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+      color: var(--accent2); display: inline-block;
+    }
+
+    /* ── KEYWORD TABLE ── */
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      background: var(--surface2); color: var(--text-dim);
+      font-size: 11px; text-transform: uppercase; letter-spacing: .5px;
+      padding: 10px 14px; text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 10px 14px; font-size: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--surface2); }
+    .kw-cell { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-weight: 700; }
+    .en-cell { color: var(--cyan); }
+    .new-tag {
+      background: rgba(245,158,11,.15); color: var(--accent2);
+      border: 1px solid rgba(245,158,11,.3);
+      border-radius: 4px; font-size: 10px;
+      padding: 2px 7px; margin-left: 6px;
+    }
+
+    /* ── ALERT ── */
+    .alert {
+      border-radius: 10px; padding: 14px 18px;
+      font-size: 13px; margin: 16px 0;
+      display: flex; gap: 10px; align-items: flex-start;
+      border: 1px solid;
+    }
+    .alert-warn { background: rgba(245,158,11,.08); border-color: rgba(245,158,11,.25); color: var(--accent2); }
+    .alert-info { background: rgba(6,182,212,.08); border-color: rgba(6,182,212,.25); color: var(--cyan); }
+    .alert-err  { background: rgba(244,63,94,.08);  border-color: rgba(244,63,94,.25);  color: var(--red); }
+    .alert-icon { font-size: 18px; flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    .doc-footer {
+      text-align: center; padding: 32px 0 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim); font-size: 13px;
+    }
+    .doc-footer a { color: var(--accent2); text-decoration: none; }
+
+    inline-code, code {
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 4px; padding: 1px 7px; font-size: 12px;
+      color: var(--cyan);
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">বাংলা-ল্যাং 🇧🇩</a>
+  <div class="nav-links">
+    <a href="index.html">🖥️ Playground</a>
+    <a href="#install">Install</a>
+    <a href="#run">Run</a>
+    <a href="#examples">Examples</a>
+    <a href="#keywords">Keywords</a>
+    <a href="#errors">Errors</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="doc-hero">
+    <div class="badge">v1.0.0 · CLI Documentation</div>
+    <h1>বাংলা-ল্যাং CLI গাইড</h1>
+    <p>টার্মিনালে বাংলা ভাষায় কোড চালাও — ধাপে ধাপে!</p>
+  </div>
+
+  <!-- INSTALL -->
+  <div class="section" id="install">
+    <div class="section-title">⚙️ ইনস্টল করো</div>
+    <div class="section-sub">দুইটা উপায়ে ইনস্টল করা যায় — npm থেকে বা লোকাল ফোল্ডার থেকে</div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>npm থেকে গ্লোবাল ইনস্টল (সহজ পথ)</h3>
+          <p>ইন্টারনেট থেকে সরাসরি ইনস্টল করো। একবার করলেই যেকোনো জায়গা থেকে চালানো যাবে।</p>
+          <div class="code-block">
+            <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> Terminal</div>
+            <pre><span class="cmd">npm install -g bangla-lang-by-samiul</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>লোকাল ফোল্ডার থেকে ইনস্টল (ডেভেলপারদের জন্য)</h3>
+          <p>ডাউনলোড করা zip থেকে ইনস্টল করতে হলে এই কমান্ডগুলো দাও।</p>
+          <div class="code-block">
+            <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> Terminal</div>
+            <pre><span class="cmd">cd bangla-lang</span>        <span class="comment"># প্রজেক্ট ফোল্ডারে যাও</span>
+<span class="cmd">npm install</span>           <span class="comment"># dependencies ইনস্টল করো</span>
+<span class="cmd">npm link</span>              <span class="comment"># bangla কমান্ড গ্লোবালি যুক্ত করো</span></pre>
+          </div>
+          <div class="alert alert-info">
+            <span class="alert-icon">💡</span>
+            <span><code>npm link</code> এর পর <code>bangla</code> কমান্ড যেকোনো ফোল্ডার থেকে চালানো যাবে।</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>ইনস্টল ঠিকঠাক হয়েছে কিনা যাচাই করো</h3>
+          <div class="code-block">
+            <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> Terminal</div>
+            <pre><span class="cmd">bangla --version</span>
+<span class="out"># অথবা একটা ফাইল চালাও</span>
+<span class="cmd">bangla examples/hello.bangla</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUN -->
+  <div class="section" id="run">
+    <div class="section-title">▶ কোড কীভাবে চালাবে</div>
+    <div class="section-sub">তিনটা উপায়ে .bangla ফাইল রান করা যায়</div>
+
+    <div class="code-block">
+      <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> Terminal — সব উপায়</div>
+      <pre><span class="comment"># উপায় ১: bangla কমান্ড (npm link বা global install এর পর)</span>
+<span class="cmd">bangla myfile.bangla</span>
+
+<span class="comment"># উপায় ২: node দিয়ে সরাসরি</span>
+<span class="cmd">node src/index.js myfile.bangla</span>
+
+<span class="comment"># উপায় ৩: npm start দিয়ে (প্রজেক্ট ফোল্ডার থেকে)</span>
+<span class="cmd">npm start myfile.bangla</span></pre>
+    </div>
+
+    <div class="alert alert-warn">
+      <span class="alert-icon">⚠️</span>
+      <span>ফাইলের নামের শেষে <code>.bangla</code> এক্সটেনশন থাকতেই হবে, নইলে error দেবে।</span>
+    </div>
+  </div>
+
+  <!-- EXAMPLES -->
+  <div class="section" id="examples">
+    <div class="section-title">📁 সব Example ফাইল</div>
+    <div class="section-sub">examples/ ফোল্ডারে এই ফাইলগুলো আছে — সব রানযোগ্য</div>
+
+    <div class="file-grid">
+
+      <div class="file-card">
+        <div class="file-name">📄 examples/addition.bangla</div>
+        <div class="file-desc">দুটো সংখ্যা যোগ করে আউটপুট দেখায়। ভেরিয়েবল ডিক্লেয়ারেশন ও অ্যারিথমেটিকের উদাহরণ।</div>
+        <div class="run-cmd">bangla examples/addition.bangla</div>
+        <div class="code-block" style="margin-top:12px">
+          <div class="code-header">addition.bangla</div>
+          <pre><span class="kw">শুরু কর ভাই</span>
+
+<span class="kw">ধইরা লও</span> a = <span class="num">10</span>;
+<span class="kw">ধইরা লও</span> b = <span class="num">20</span>;
+<span class="kw">ধইরা লও</span> যোগফল = a + b;
+
+<span class="kw">চিল্লাও</span> যোগফল;
+
+<span class="kw">শেষ করলাম</span></pre>
+        </div>
+        <div class="alert alert-info" style="margin-top:8px">
+          <span class="alert-icon">✅</span><span>আউটপুট: <code>30</code></span>
+        </div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-name">📄 examples/hello.bangla</div>
+        <div class="file-desc">প্রিন্ট, ভেরিয়েবল, while লুপ এবং if-else এর একসাথে উদাহরণ।</div>
+        <div class="run-cmd">bangla examples/hello.bangla</div>
+        <div class="code-block" style="margin-top:12px">
+          <div class="code-header">hello.bangla</div>
+          <pre><span class="kw">শুরু কর ভাই</span>
+
+<span class="kw">চিল্লাও</span> <span class="str">"হ্যালো বাংলাদেশ! 🇧🇩"</span>;
+
+<span class="kw">ধইরা লও</span> ক = <span class="num">1</span>;
+<span class="kw">ঘুরতে থাকো</span> (ক &lt; <span class="num">6</span>) {
+  <span class="kw">চিল্লাও</span> ক;
+  <span class="kw">ধইরা লও</span> ক = ক + <span class="num">1</span>;
+}
+
+<span class="kw">শেষ করলাম</span></pre>
+        </div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-name">📄 examples/forloop.bangla</div>
+        <div class="file-desc">for লুপ ব্যবহার করে ১ থেকে ৫ এবং জোড় সংখ্যা প্রিন্ট করে।</div>
+        <div class="run-cmd">bangla examples/forloop.bangla</div>
+        <div class="code-block" style="margin-top:12px">
+          <div class="code-header">forloop.bangla</div>
+          <pre><span class="kw">শুরু কর ভাই</span>
+
+<span class="kw">এক এক করো</span> (<span class="kw">ধইরা লও</span> ক = <span class="num">1</span>; ক &lt;= <span class="num">5</span>; ক = ক + <span class="num">1</span>) {
+  <span class="kw">চিল্লাও</span> ক;
+}
+
+<span class="kw">শেষ করলাম</span></pre>
+        </div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-name">📄 examples/function.bangla</div>
+        <div class="file-desc">function তৈরি করা ও call করার উদাহরণ — যোগ, গুণ, সালাম।</div>
+        <div class="run-cmd">bangla examples/function.bangla</div>
+        <div class="code-block" style="margin-top:12px">
+          <div class="code-header">function.bangla</div>
+          <pre><span class="kw">শুরু কর ভাই</span>
+
+<span class="kw">কাজকাম</span> যোগ(ক, খ) {
+  <span class="kw">ফেরত পাঠাও</span> ক + খ;
+}
+
+<span class="kw">ধইরা লও</span> ফলাফল = যোগ(<span class="num">10</span>, <span class="num">20</span>);
+<span class="kw">চিল্লাও</span> ফলাফল;
+
+<span class="kw">শেষ করলাম</span></pre>
+        </div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-name">📄 examples/array.bangla</div>
+        <div class="file-desc">Array তৈরি করা এবং ইন্ডেক্স দিয়ে ভ্যালু নেওয়ার উদাহরণ।</div>
+        <div class="run-cmd">bangla examples/array.bangla</div>
+        <div class="code-block" style="margin-top:12px">
+          <div class="code-header">array.bangla</div>
+          <pre><span class="kw">শুরু কর ভাই</span>
+
+<span class="kw">ধইরা লও</span> সংখ্যা = [<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">50</span>];
+<span class="kw">চিল্লাও</span> সংখ্যা;
+<span class="kw">চিল্লাও</span> <span class="str">"প্রথমটা: "</span> + সংখ্যা[<span class="num">0</span>];
+
+<span class="kw">শেষ করলাম</span></pre>
+        </div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-name">📄 examples/check.bangla</div>
+        <div class="file-desc">if / নাইলে যদি / নাইলে দিয়ে গ্রেড চেক করার উদাহরণ।</div>
+        <div class="run-cmd">bangla examples/check.bangla</div>
+        <div class="code-block" style="margin-top:12px">
+          <div class="code-header">check.bangla</div>
+          <pre><span class="kw">শুরু কর ভাই</span>
+
+<span class="kw">ধইরা লও</span> নম্বর = <span class="num">75</span>;
+<span class="kw">যদি</span> (নম্বর >= <span class="num">80</span>) {
+  <span class="kw">চিল্লাও</span> <span class="str">"A+ পাইছো ভাই!"</span>;
+} <span class="kw">নাইলে যদি</span> (নম্বর >= <span class="num">70</span>) {
+  <span class="kw">চিল্লাও</span> <span class="str">"A পাইছো!"</span>;
+} <span class="kw">নাইলে</span> {
+  <span class="kw">চিল্লাও</span> <span class="str">"ফেল!"</span>;
+}
+
+<span class="kw">শেষ করলাম</span></pre>
+        </div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-name">📄 examples/input-add.bangla</div>
+        <div class="file-desc">ব্যবহারকারীর কাছ থেকে ইনপুট নিয়ে কাজ করার উদাহরণ।</div>
+        <div class="run-cmd">bangla examples/input-add.bangla</div>
+        <div class="alert alert-warn" style="margin-top:10px">
+          <span class="alert-icon">⌨️</span>
+          <span>এই ফাইলটা চালালে টার্মিনালে প্রশ্ন করবে — উত্তর টাইপ করে Enter দাও।</span>
+        </div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-name">📄 examples/error.bangla</div>
+        <div class="file-desc">ইচ্ছাকৃত error দেখানোর উদাহরণ — শূন্য দিয়ে ভাগের সমস্যা।</div>
+        <div class="run-cmd">bangla examples/error.bangla</div>
+        <div class="alert alert-err" style="margin-top:10px">
+          <span class="alert-icon">❌</span>
+          <span>এই ফাইলটা ইচ্ছাকৃতভাবে error থ্রো করবে — এটাই স্বাভাবিক আচরণ।</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- KEYWORDS -->
+  <div class="section" id="keywords">
+    <div class="section-title">📖 সব Keywords</div>
+    <div class="section-sub">বর্তমান ভার্সনে সাপোর্টেড সব keyword — এগুলোই সঠিক, পুরনোগুলো কাজ করবে না</div>
+
+    <div class="code-block">
+      <table>
+        <thead>
+          <tr>
+            <th>বাংলা Keyword</th>
+            <th>মানে (English)</th>
+            <th>উদাহরণ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="kw-cell">শুরু কর ভাই</td><td class="en-cell">start</td><td><code>শুরু কর ভাই</code> — প্রোগ্রামের শুরু</td></tr>
+          <tr><td class="kw-cell">শেষ করলাম</td><td class="en-cell">end</td><td><code>শেষ করলাম</code> — প্রোগ্রামের শেষ</td></tr>
+          <tr><td class="kw-cell">ধইরা লও</td><td class="en-cell">variable</td><td><code>ধইরা লও ক = 5;</code></td></tr>
+          <tr><td class="kw-cell">চিল্লাও</td><td class="en-cell">print</td><td><code>চিল্লাও "হ্যালো";</code></td></tr>
+          <tr><td class="kw-cell">বলো ভাই <span class="new-tag">🆕</span></td><td class="en-cell">input</td><td><code>বলো ভাই নাম "নাম কী?";</code></td></tr>
+          <tr><td class="kw-cell">যদি</td><td class="en-cell">if</td><td><code>যদি (ক > 5) { ... }</code></td></tr>
+          <tr><td class="kw-cell">নাইলে যদি</td><td class="en-cell">else if</td><td><code>} নাইলে যদি (ক == 5) { ... }</code></td></tr>
+          <tr><td class="kw-cell">নাইলে</td><td class="en-cell">else</td><td><code>} নাইলে { ... }</code></td></tr>
+          <tr><td class="kw-cell">ঘুরতে থাকো</td><td class="en-cell">while</td><td><code>ঘুরতে থাকো (ক < 10) { ... }</code></td></tr>
+          <tr><td class="kw-cell">এক এক করো</td><td class="en-cell">for</td><td><code>এক এক করো (ধইরা লও ক=1; ক<=5; ক=ক+1) { ... }</code></td></tr>
+          <tr><td class="kw-cell">কাজকাম</td><td class="en-cell">function</td><td><code>কাজকাম যোগ(ক, খ) { ... }</code></td></tr>
+          <tr><td class="kw-cell">ডাক দাও</td><td class="en-cell">call</td><td><code>ডাক দাও সালাম("রহিম");</code></td></tr>
+          <tr><td class="kw-cell">ফেরত পাঠাও</td><td class="en-cell">return</td><td><code>ফেরত পাঠাও ক + খ;</code></td></tr>
+          <tr><td class="kw-cell">থামো ভাই</td><td class="en-cell">break</td><td><code>থামো ভাই;</code></td></tr>
+          <tr><td class="kw-cell">আগাও ভাই</td><td class="en-cell">continue</td><td><code>আগাও ভাই;</code></td></tr>
+          <tr><td class="kw-cell">সমস্যা</td><td class="en-cell">throw error</td><td><code>সমস্যা "ভুল হইছে";</code></td></tr>
+          <tr><td class="kw-cell">সত্যি</td><td class="en-cell">true</td><td><code>ধইরা লও চালু = সত্যি;</code></td></tr>
+          <tr><td class="kw-cell">মিছা</td><td class="en-cell">false</td><td><code>ধইরা লও বন্ধ = মিছা;</code></td></tr>
+          <tr><td class="kw-cell">ফাঁকা</td><td class="en-cell">null</td><td><code>ধইরা লও কিছু = ফাঁকা;</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title" style="margin-top:32px">🔧 Built-in Functions</div>
+    <div class="code-block" style="margin-top:12px">
+      <table>
+        <thead>
+          <tr><th>Function</th><th>কাজ</th><th>উদাহরণ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="kw-cell">দৈর্ঘ্য(x)</td><td>string বা array এর দৈর্ঘ্য</td><td><code>দৈর্ঘ্য("হ্যালো")</code> → 5</td></tr>
+          <tr><td class="kw-cell">বর্গমূল(x)</td><td>বর্গমূল বের করো</td><td><code>বর্গমূল(25)</code> → 5</td></tr>
+          <tr><td class="kw-cell">পূর্ণসংখ্যা(x)</td><td>দশমিক থেকে পূর্ণসংখ্যা</td><td><code>পূর্ণসংখ্যা(3.7)</code> → 3</td></tr>
+          <tr><td class="kw-cell">এলোমেলো(a, b)</td><td>a থেকে b এর মধ্যে র‍্যান্ডম সংখ্যা</td><td><code>এলোমেলো(1, 100)</code></td></tr>
+          <tr><td class="kw-cell">মোট(arr)</td><td>array এর সব সংখ্যা যোগ</td><td><code>মোট([1,2,3])</code> → 6</td></tr>
+          <tr><td class="kw-cell">স্ট্রিং(x)</td><td>যেকোনো ভ্যালুকে string এ রূপান্তর</td><td><code>স্ট্রিং(42)</code> → "42"</td></tr>
+          <tr><td class="kw-cell">সংখ্যা(x)</td><td>string কে সংখ্যায় রূপান্তর</td><td><code>সংখ্যা("99")</code> → 99</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ERRORS -->
+  <div class="section" id="errors">
+    <div class="section-title">🐛 সাধারণ Error ও সমাধান</div>
+    <div class="section-sub">কোড চালাতে গিয়ে যে সমস্যাগুলো বেশি হয়</div>
+
+    <div class="file-grid">
+      <div class="file-card">
+        <div class="file-name" style="color:var(--red)">❌ TOKEN_START expected</div>
+        <div class="file-desc">প্রোগ্রাম <code>শুরু কর ভাই</code> দিয়ে শুরু হয়নি। পুরনো keyword <code>শুরু</code> বা <code>শুরু কর</code> লিখলেও এই error আসবে।</div>
+        <div class="code-block" style="margin-top:10px">
+          <div class="code-header">❌ ভুল</div>
+          <pre><span class="err">শুরু</span>              <span class="comment">← পুরনো keyword, কাজ করবে না</span>
+<span class="err">ধরো</span> ক = ৫;       <span class="comment">← এটাও পুরনো</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header">✅ সঠিক</div>
+          <pre><span class="kw">শুরু কর ভাই</span>
+<span class="kw">ধইরা লও</span> ক = <span class="num">5</span>;</pre>
+        </div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-name" style="color:var(--red)">❌ File not found</div>
+        <div class="file-desc">ফাইলের পাথ ভুল বা ফাইলটা নেই।</div>
+        <div class="code-block" style="margin-top:10px">
+          <div class="code-header">সমাধান</div>
+          <pre><span class="comment"># ফাইল আছে কিনা দেখো</span>
+<span class="cmd">ls examples/</span>
+
+<span class="comment"># সঠিক পাথ দিয়ে চালাও</span>
+<span class="cmd">bangla examples/hello.bangla</span></pre>
+        </div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-name" style="color:var(--red)">❌ bangla: command not found</div>
+        <div class="file-desc"><code>npm link</code> করা হয়নি বা global install হয়নি।</div>
+        <div class="code-block" style="margin-top:10px">
+          <div class="code-header">সমাধান</div>
+          <pre><span class="comment"># লোকাল ফোল্ডার থেকে link করো</span>
+<span class="cmd">cd bangla-lang && npm link</span>
+
+<span class="comment"># অথবা node দিয়ে সরাসরি চালাও</span>
+<span class="cmd">node src/index.js examples/hello.bangla</span></pre>
+        </div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-name" style="color:var(--red)">❌ দেখাও / ধরো / শেষ — Syntax error</div>
+        <div class="file-desc">এগুলো পুরনো ভার্সনের keyword। নতুন ভার্সনে নিচের keyword ব্যবহার করো।</div>
+        <div class="code-block" style="margin-top:10px">
+          <div class="code-header">পুরনো → নতুন</div>
+          <pre><span class="err">শুরু</span>      →  <span class="kw">শুরু কর ভাই</span>
+<span class="err">শেষ</span>       →  <span class="kw">শেষ করলাম</span>
+<span class="err">ধরো</span>       →  <span class="kw">ধইরা লও</span>
+<span class="err">দেখাও</span>     →  <span class="kw">চিল্লাও</span>
+<span class="err">ইনপুট</span>     →  <span class="kw">বলো ভাই</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK REF -->
+  <div class="section">
+    <div class="section-title">⚡ Quick Reference — একটা সম্পূর্ণ প্রোগ্রাম</div>
+    <div class="code-block">
+      <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span> complete-example.bangla</div>
+      <pre><span class="kw">শুরু কর ভাই</span>
+
+<span class="comment">// ভেরিয়েবল</span>
+<span class="kw">ধইরা লও</span> নাম = <span class="str">"সামিউল"</span>;
+<span class="kw">ধইরা লও</span> বয়স = <span class="num">20</span>;
+
+<span class="comment">// প্রিন্ট</span>
+<span class="kw">চিল্লাও</span> <span class="str">"নাম: "</span> + নাম;
+
+<span class="comment">// if-else</span>
+<span class="kw">যদি</span> (বয়স >= <span class="num">18</span>) {
+  <span class="kw">চিল্লাও</span> <span class="str">"প্রাপ্তবয়স্ক!"</span>;
+} <span class="kw">নাইলে</span> {
+  <span class="kw">চিল্লাও</span> <span class="str">"ছোট!"</span>;
+}
+
+<span class="comment">// for loop</span>
+<span class="kw">এক এক করো</span> (<span class="kw">ধইরা লও</span> ক = <span class="num">1</span>; ক <= <span class="num">3</span>; ক = ক + <span class="num">1</span>) {
+  <span class="kw">চিল্লাও</span> ক;
+}
+
+<span class="comment">// function</span>
+<span class="kw">কাজকাম</span> যোগ(ক, খ) {
+  <span class="kw">ফেরত পাঠাও</span> ক + খ;
+}
+
+<span class="kw">চিল্লাও</span> যোগ(<span class="num">5</span>, <span class="num">10</span>);
+
+<span class="kw">শেষ করলাম</span></pre>
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    <p>তৈরি করেছেন <a href="https://github.com/mohammad-samiul-alam" target="_blank">Samiul Alam</a> 💜 &nbsp;·&nbsp;
+    <a href="index.html">🖥️ Playground-এ যাও</a> &nbsp;·&nbsp;
+    <a href="https://www.npmjs.com/package/bangla-lang-by-samiul" target="_blank">📦 npm</a></p>
+    <p style="margin-top:10px;opacity:.4">মজা করে কোড লেখো, হাসতে হাসতে শেখো 😂</p>
+  </div>
+
+</div>
+</body>
+</html>
